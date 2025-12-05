@@ -1,0 +1,52 @@
+{
+  "name": "grabdocs-automated-testing",
+  "version": "1.0.0",
+  "description": "Comprehensive test suite for GrabDocs application",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "test:chrome": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "test:local": "cross-env TEST_ENV=local playwright test",
+    "test:test": "cross-env TEST_ENV=test playwright test",
+    "test:stage": "cross-env TEST_ENV=stage playwright test",
+    "test:prod": "cross-env TEST_ENV=prod playwright test",
+    "test:auth": "playwright test tests/auth",
+    "test:files": "playwright test tests/files",
+    "test:chat": "playwright test tests/chat",
+    "test:calendar": "playwright test tests/calendar",
+    "test:forms": "playwright test tests/forms",
+    "test:workspaces": "playwright test tests/workspaces",
+    "test:links": "playwright test tests/quick-links",
+    "test:receipts": "playwright test tests/receipts",
+    "test:settings": "playwright test tests/settings",
+    "test:integration": "playwright test tests/integration",
+    "test:e2e": "playwright test --grep e2e",
+    "test:core": "playwright test tests/auth tests/files tests/chat",
+    "test:phase2": "playwright test --grep 'e2e|E2E'",
+    "test:phase3": "playwright test tests/integration tests/receipts",
+    "test:single-user": "playwright test --grep-invert multi-user",
+    "test:multi-user": "playwright test --grep multi-user",
+    "report": "playwright show-report",
+    "install:browsers": "playwright install"
+  },
+  "keywords": [
+    "playwright",
+    "testing",
+    "e2e",
+    "automation"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.40.0",
+    "@types/node": "^20.10.0",
+    "cross-env": "^7.0.3",
+    "typescript": "^5.3.0"
+  }
+}
+
